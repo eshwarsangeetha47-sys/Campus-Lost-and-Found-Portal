@@ -38,7 +38,7 @@ async function loadAdminClaims() {
 
         claims.forEach(claim => {
             const card = document.createElement("div");
-            card.className = "item-card";
+            card.className = "admin-claim-card";
 
             const heading = document.createElement("h3");
             heading.textContent = claim.item?.itemName || "Campus Item";
@@ -52,28 +52,45 @@ async function loadAdminClaims() {
                 "Description: " + (claim.description || "Not provided");
 
             const status = document.createElement("p");
-            status.textContent = "Status: " + claim.status;
+
+            const statusText = document.createElement("span");
+            const currentStatus = claim.status || "Pending";
+
+            status.textContent = "Status: ";
+            statusText.textContent = currentStatus;
+            statusText.className =
+                "status-badge status-" + currentStatus.toLowerCase();
+
+            status.appendChild(statusText);
 
             card.appendChild(heading);
             card.appendChild(claimant);
             card.appendChild(description);
             card.appendChild(status);
 
-            if (claim.status === "Pending") {
+            if (currentStatus.toLowerCase() === "pending") {
+                const buttonGroup = document.createElement("div");
+                buttonGroup.className = "admin-button-group";
+
                 const approveButton = document.createElement("button");
                 approveButton.textContent = "Approve";
+                approveButton.className = "approve-button";
+
                 approveButton.addEventListener("click", function() {
                     updateClaimStatus(claim._id, "Approved");
                 });
 
                 const rejectButton = document.createElement("button");
                 rejectButton.textContent = "Reject";
+                rejectButton.className = "reject-button";
+
                 rejectButton.addEventListener("click", function() {
                     updateClaimStatus(claim._id, "Rejected");
                 });
 
-                card.appendChild(approveButton);
-                card.appendChild(rejectButton);
+                buttonGroup.appendChild(approveButton);
+                buttonGroup.appendChild(rejectButton);
+                card.appendChild(buttonGroup);
             }
 
             container.appendChild(card);
@@ -122,4 +139,3 @@ document.getElementById("logoutButton").addEventListener("click", function() {
 if (token) {
     loadAdminClaims();
 }
-

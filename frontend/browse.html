@@ -4,14 +4,227 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Browse Items - Campus Lost and Found</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Browse Items - Sai University</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #1d2d4f;
+        }
+
+        header {
+            background: #142b52;
+            padding: 20px 5%;
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav h2 {
+            color: #f3c969;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #f3c969;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1450px;
+            margin: 35px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading p {
+            color: #b18a38;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading h1 {
+            color: #142b52;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading span {
+            color: #68758a;
+        }
+
+        .search-section {
+            background: white;
+            padding: 30px;
+            border-radius: 13px;
+            border: 1px solid #e2e7f0;
+            box-shadow: 0 4px 15px rgba(20,40,79,0.05);
+            margin-bottom: 35px;
+        }
+
+        .search-section h2 {
+            color: #142b52;
+            margin-bottom: 22px;
+        }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .search-grid input,
+        .search-grid select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d6deeb;
+            border-radius: 7px;
+            background: #fbfcff;
+            color: #34445e;
+            font-size: 14px;
+        }
+
+        .search-grid input:focus,
+        .search-grid select:focus {
+            outline: 2px solid #d9ad50;
+        }
+
+        #searchButton {
+            background: #142b52;
+            color: white;
+            border: none;
+            padding: 13px 25px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        #searchButton:hover {
+            background: #2454a0;
+        }
+
+        .items-section {
+            background: white;
+            padding: 30px;
+            border: 1px solid #e2e7f0;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(20,40,79,0.05);
+            margin-bottom: 35px;
+        }
+
+        .items-section h2 {
+            color: #142b52;
+            margin-bottom: 25px;
+        }
+
+        #itemsContainer {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        #itemsContainer > div {
+            background: #f8faff;
+            border: 1px solid #e2e8f2;
+            border-radius: 12px;
+            padding: 24px;
+            width: 100%;
+            box-shadow: 0 3px 10px rgba(20,40,79,0.04);
+            transition: 0.3s;
+        }
+
+        #itemsContainer > div:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 16px rgba(20,40,79,0.09);
+        }
+
+        #itemsContainer h3 {
+            color: #2454a0;
+            margin-bottom: 12px;
+        }
+
+        #itemsContainer p {
+            color: #52627a;
+            line-height: 1.7;
+            margin: 6px 0;
+        }
+
+        footer {
+            background: #142b52;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 45px;
+        }
+
+        footer span {
+            color: #f3c969;
+        }
+
+        @media (max-width: 950px) {
+            .search-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            #itemsContainer {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            nav {
+                flex-direction: column;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .search-grid,
+            #itemsContainer {
+                grid-template-columns: 1fr;
+            }
+
+            .search-section,
+            .items-section {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
     <header>
         <nav>
-            <h2>Campus Lost & Found</h2>
+            <h2>SAI UNIVERSITY</h2>
+
             <div>
                 <a href="index.html">Home</a>
                 <a href="browse.html">Browse Items</a>
@@ -21,52 +234,64 @@
         </nav>
     </header>
 
-    <section class="hero">
-        <h1>Browse Lost and Found Items</h1>
-        <p>Find your missing belongings around campus.</p>
-    </section>
+    <main>
 
-    <section class="search-section">
-        <h2>Search Items</h2>
+        <section class="page-heading">
+            <p>SAI UNIVERSITY / STUDENT PORTAL</p>
+            <h1>Browse Lost and Found Items</h1>
+            <span>Find your missing belongings around campus.</span>
+        </section>
 
-        <input type="text" id="keyword"
-            placeholder="Search item name or keyword">
+        <section class="search-section">
+            <h2>Search Items</h2>
 
-        <select id="category">
-            <option value="">All Categories</option>
-            <option value="Bags">Bags</option>
-            <option value="Documents">Documents</option>
-            <option value="Electronics">Electronics</option>
-            <option value="Accessories">Accessories</option>
-            <option value="Stationery">Stationery</option>
-            <option value="Personal Items">Personal Items</option>
-        </select>
+            <div class="search-grid">
 
-        <input type="text" id="location"
-            placeholder="Enter location">
+                <input type="text" id="keyword"
+                    placeholder="Search item name or keyword">
 
-        <select id="listingType">
-            <option value="">Lost and Found</option>
-            <option value="Lost">Lost</option>
-            <option value="Found">Found</option>
-        </select>
+                <select id="category">
+                    <option value="">All Categories</option>
+                    <option value="Bags">Bags</option>
+                    <option value="Documents">Documents</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Accessories">Accessories</option>
+                    <option value="Stationery">Stationery</option>
+                    <option value="Personal Items">Personal Items</option>
+                </select>
 
-        <select id="sortDate">
-            <option value="">Sort by Date</option>
-            <option value="newest">Newest First</option>
-            <option value="oldest">Oldest First</option>
-        </select>
+                <input type="text" id="location"
+                    placeholder="Enter location">
 
-        <button id="searchButton">Search</button>
-    </section>
+                <select id="listingType">
+                    <option value="">Lost and Found</option>
+                    <option value="Lost">Lost</option>
+                    <option value="Found">Found</option>
+                </select>
 
-    <section class="items-section">
-        <h2>Available Campus Items</h2>
-        <div id="itemsContainer"></div>
-    </section>
+                <select id="sortDate">
+                    <option value="">Sort by Date</option>
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                </select>
+
+                <button id="searchButton">Search Items</button>
+
+            </div>
+        </section>
+
+        <section class="items-section">
+            <h2>Available Campus Items</h2>
+
+            <div id="itemsContainer">
+                Loading items...
+            </div>
+        </section>
+
+    </main>
 
     <footer>
-        <p>© 2026 Campus Lost and Found Portal</p>
+        <p>© 2026 Campus Lost and Found Portal | <span>Sai University</span></p>
     </footer>
 
     <script src="browse.js"></script>

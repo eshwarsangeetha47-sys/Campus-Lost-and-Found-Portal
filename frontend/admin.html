@@ -4,14 +4,296 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Dashboard - Campus Lost and Found</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Admin Dashboard - Sai University</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #1d2d4f;
+        }
+
+        header {
+            background: #142b52;
+            padding: 20px 5%;
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav h2 {
+            color: #f3c969;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #f3c969;
+        }
+
+        #logoutButton {
+            background: #d9ad50;
+            color: #142b52;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1550px;
+            margin: 35px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading p {
+            color: #b18a38;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .page-heading h1 {
+            font-size: 32px;
+            color: #142b52;
+            margin-bottom: 8px;
+        }
+
+        .page-heading span {
+            color: #68758a;
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            padding: 28px;
+            border-radius: 13px;
+            min-height: 145px;
+            border: 1px solid #e2e7f0;
+        }
+
+        .stat-card h3 {
+            font-size: 15px;
+            color: #52627a;
+            margin-bottom: 18px;
+        }
+
+        .stat-card h2 {
+            font-size: 32px;
+            color: #142b52;
+        }
+
+        .blue {
+            background: #e8efff;
+        }
+
+        .gold {
+            background: #fff4d9;
+        }
+
+        .green {
+            background: #e4f5eb;
+        }
+
+        .claims-section {
+            background: white;
+            padding: 30px;
+            border: 1px solid #e2e7f0;
+            border-radius: 13px;
+            box-shadow: 0 4px 15px rgba(20,40,79,0.05);
+            margin-bottom: 35px;
+        }
+
+        .claims-section h2 {
+            color: #142b52;
+            margin-bottom: 22px;
+            font-size: 22px;
+        }
+
+        #adminClaimsContainer {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        #adminClaimsContainer > div {
+            background: #f8faff;
+            border: 1px solid #e2e8f2;
+            border-radius: 12px;
+            padding: 24px;
+            width: 100%;
+            box-shadow: 0 3px 10px rgba(20,40,79,0.04);
+        }
+
+        #adminClaimsContainer h3 {
+            color: #2454a0;
+            margin-bottom: 12px;
+        }
+
+        #adminClaimsContainer p {
+            color: #52627a;
+            line-height: 1.7;
+            margin: 5px 0;
+        }
+
+        footer {
+            background: #142b52;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 45px;
+        }
+
+        footer span {
+            color: #f3c969;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            nav {
+                flex-direction: column;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .dashboard-cards,
+            #adminClaimsContainer {
+                grid-template-columns: 1fr;
+            }
+
+            .claims-section {
+                padding: 20px;
+            }
+        }
+
+/* Admin Claim Cards */
+
+.admin-claim-card {
+    background: #f8faff;
+    border: 1px solid #e2e8f2;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 3px 10px rgba(20,40,79,0.05);
+    transition: 0.3s;
+}
+
+.admin-claim-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px rgba(20,40,79,0.09);
+}
+
+.admin-claim-card h3 {
+    color: #2454a0;
+    margin-bottom: 15px;
+}
+
+.admin-claim-card p {
+    margin: 12px 0;
+    line-height: 1.6;
+    color: #52627a;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-approved {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-pending {
+    background: #fef3c7;
+    color: #a16207;
+}
+
+.status-rejected {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.admin-button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.admin-button-group button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.approve-button {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.reject-button {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.approve-button:hover {
+    background: #bbf7d0;
+}
+
+.reject-button:hover {
+    background: #fecaca;
+}
+
+    </style>
 </head>
+
 <body>
 
     <header>
         <nav>
-            <h2>Campus Lost & Found</h2>
+            <h2>SAI UNIVERSITY</h2>
+
             <div>
                 <a href="index.html">Home</a>
                 <a href="browse.html">Browse Items</a>
@@ -21,20 +303,41 @@
         </nav>
     </header>
 
-    <section class="hero">
-        <h1>Admin Dashboard</h1>
-        <p>Manage claims submitted by campus users.</p>
-    </section>
+    <main>
+        <section class="page-heading">
+            <p>SAI UNIVERSITY / ADMIN PORTAL</p>
+            <h1>Admin Dashboard</h1>
+            <span>Manage claims submitted by campus users.</span>
+        </section>
 
-    <section class="items-section">
-        <h2>All Submitted Claims</h2>
-        <div id="adminClaimsContainer">
-            Loading claims...
-        </div>
-    </section>
+        <section class="dashboard-cards">
+            <div class="stat-card blue">
+                <h3>Campus Management</h3>
+                <h2>Items</h2>
+            </div>
+
+            <div class="stat-card gold">
+                <h3>Claim Management</h3>
+                <h2>Claims</h2>
+            </div>
+
+            <div class="stat-card green">
+                <h3>Portal Overview</h3>
+                <h2>Active</h2>
+            </div>
+        </section>
+
+        <section class="claims-section">
+            <h2>All Submitted Claims</h2>
+
+            <div id="adminClaimsContainer">
+                Loading claims...
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <p>© 2026 Campus Lost and Found Portal | Sai University</p>
+        <p>© 2026 Campus Lost and Found Portal | <span>Sai University</span></p>
     </footer>
 
     <script src="admin.js"></script>
