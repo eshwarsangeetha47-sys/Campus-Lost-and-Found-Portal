@@ -4,16 +4,257 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Campus Lost and Found Portal</title>
-    <link rel="stylesheet" href="style.css">
+    <title>SAI UNIVERSITY - Campus Lost & Found</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #1d2d4f;
+        }
+
+        header {
+            background: #142b52;
+            padding: 22px 5%;
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav h2 {
+            color: #f3c969;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #f3c969;
+        }
+
+        .hero {
+            background: #142b52;
+            color: white;
+            padding: 85px 8%;
+            text-align: center;
+            border-top: 1px solid #34496a;
+        }
+
+        .hero-tag {
+            color: #f3c969;
+            letter-spacing: 4px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .hero-description {
+            max-width: 700px;
+            margin: auto;
+            color: #dce4f1;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+        }
+
+        .hero-buttons a {
+            display: inline-block;
+            padding: 13px 25px;
+            margin: 8px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .primary-btn {
+            background: #d9ad50;
+            color: #142b52;
+        }
+
+        .secondary-btn {
+            border: 1px solid #f3c969;
+            color: white;
+        }
+
+        .primary-btn:hover {
+            background: #f3c969;
+        }
+
+        .secondary-btn:hover {
+            background: #f3c969;
+            color: #142b52;
+        }
+
+        main {
+            width: 90%;
+            max-width: 1400px;
+            margin: 55px auto;
+        }
+
+        .welcome-section {
+            text-align: center;
+            background: white;
+            padding: 40px 25px;
+            border-radius: 13px;
+            border: 1px solid #e2e7f0;
+            box-shadow: 0 4px 15px rgba(20,40,79,0.05);
+            margin-bottom: 55px;
+        }
+
+        .section-tag {
+            color: #b18a38;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .welcome-section h2,
+        .section-heading h2 {
+            color: #142b52;
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .welcome-section p:last-child {
+            color: #68758a;
+            line-height: 1.8;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-heading > p:last-child {
+            color: #68758a;
+        }
+
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        .dashboard-card {
+            background: white;
+            border: 1px solid #e2e7f0;
+            border-radius: 12px;
+            padding: 28px;
+            min-height: 220px;
+            box-shadow: 0 4px 15px rgba(20,40,79,0.05);
+            transition: 0.3s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(20,40,79,0.10);
+        }
+
+        .card-number {
+            color: #b18a38;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-card h3 {
+            color: #2454a0;
+            font-size: 19px;
+            margin-bottom: 12px;
+        }
+
+        .dashboard-card p {
+            color: #68758a;
+            line-height: 1.7;
+            font-size: 14px;
+            min-height: 70px;
+        }
+
+        .card-link {
+            display: inline-block;
+            color: #142b52;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 15px;
+        }
+
+        .card-link:hover {
+            color: #b18a38;
+        }
+
+        footer {
+            background: #142b52;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 60px;
+        }
+
+        footer span {
+            color: #f3c969;
+        }
+
+        @media (max-width: 1000px) {
+            .dashboard-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            nav {
+                flex-direction: column;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .dashboard-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <header class="home-header">
-        <nav class="home-nav">
-            <h2>Campus Lost & Found</h2>
+    <header>
+        <nav>
+            <h2>SAI UNIVERSITY</h2>
 
-            <div class="home-links">
+            <div>
                 <a href="index.html">Home</a>
                 <a href="browse.html">Browse Items</a>
                 <a href="report.html">Report Item</a>
@@ -23,27 +264,27 @@
         </nav>
     </header>
 
-    <section class="home-hero">
-        <div class="hero-content">
-            <p class="hero-tag">SAI UNIVERSITY</p>
-            <h1>Campus Lost & Found Portal</h1>
+    <section class="hero">
+        <p class="hero-tag">SAI UNIVERSITY</p>
 
-            <p class="hero-description">
-                Lost something on campus? Found something that belongs to someone else?
-                We help students reconnect with their belongings.
-            </p>
+        <h1>Campus Lost & Found Portal</h1>
 
-            <div class="hero-buttons">
-                <a href="browse.html" class="primary-btn">Browse Items</a>
-                <a href="report.html" class="secondary-btn">Report an Item</a>
-            </div>
+        <p class="hero-description">
+            Lost something on campus? Found something that belongs to someone else?
+            We help students reconnect with their belongings.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="browse.html" class="primary-btn">Browse Items</a>
+            <a href="report.html" class="secondary-btn">Report an Item</a>
         </div>
     </section>
 
-    <main class="home-main">
+    <main>
 
         <section class="welcome-section">
             <p class="section-tag">WELCOME</p>
+
             <h2>Welcome to Campus Lost & Found</h2>
 
             <p>
@@ -53,6 +294,7 @@
         </section>
 
         <section class="get-started-section">
+
             <div class="section-heading">
                 <p class="section-tag">GET STARTED</p>
                 <h2>What Would You Like to Do?</h2>
@@ -94,10 +336,9 @@
 
     </main>
 
-    <footer class="home-footer">
-        <p>© 2026 Campus Lost and Found Portal | Sai University</p>
+    <footer>
+        <p>© 2026 Campus Lost and Found Portal | <span>Sai University</span></p>
     </footer>
 
 </body>
 </html>
-

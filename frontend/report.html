@@ -4,14 +4,204 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Report Item - Campus Lost and Found</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Report Item - Sai University</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #1d2d4f;
+        }
+
+        header {
+            background: #142b52;
+            padding: 20px 5%;
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav h2 {
+            color: #f3c969;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #f3c969;
+        }
+
+        .hero {
+            background: #142b52;
+            color: white;
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .hero p {
+            color: #dce4f2;
+            margin-top: 12px;
+            font-size: 16px;
+        }
+
+        .hero h1 {
+            font-size: 32px;
+        }
+
+        .report-main {
+            width: 90%;
+            max-width: 950px;
+            margin: 40px auto 60px;
+        }
+
+        .report-section {
+            background: white;
+            padding: 35px;
+            border-radius: 13px;
+            border: 1px solid #e2e7f0;
+            box-shadow: 0 5px 20px rgba(20,40,79,0.07);
+        }
+
+        .report-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .report-heading h2 {
+            color: #142b52;
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .report-heading p {
+            color: #68758a;
+        }
+
+        .report-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .report-field {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .report-field label {
+            color: #34445e;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        .report-field input,
+        .report-field select,
+        .report-field textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d6deeb;
+            border-radius: 7px;
+            background: #fbfcff;
+            font-size: 14px;
+            color: #34445e;
+        }
+
+        .report-field input:focus,
+        .report-field select:focus,
+        .report-field textarea:focus {
+            outline: 2px solid #d9ad50;
+        }
+
+        .report-field textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .report-field:nth-child(3) {
+            grid-column: span 2;
+        }
+
+        form button {
+            width: 100%;
+            margin-top: 28px;
+            padding: 15px;
+            background: #142b52;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background: #2454a0;
+        }
+
+        footer {
+            background: #142b52;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        footer span {
+            color: #f3c969;
+        }
+
+        @media (max-width: 650px) {
+            nav {
+                flex-direction: column;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .report-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .report-field:nth-child(3) {
+                grid-column: span 1;
+            }
+
+            .report-section {
+                padding: 23px;
+            }
+
+            .hero h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
 </head>
-<body class="report-page">
+
+<body>
 
     <header>
         <nav>
-            <h2>Campus Lost & Found</h2>
+            <h2>SAI UNIVERSITY</h2>
+
             <div>
                 <a href="index.html">Home</a>
                 <a href="browse.html">Browse Items</a>
@@ -22,7 +212,7 @@
         </nav>
     </header>
 
-    <section class="hero report-hero">
+    <section class="hero">
         <h1>Report a Lost or Found Item</h1>
         <p>Help reunite lost belongings with their owners.</p>
     </section>
@@ -30,6 +220,7 @@
     <main class="report-main">
 
         <section class="report-section">
+
             <div class="report-heading">
                 <h2>Item Details</h2>
                 <p>Please provide the details of the lost or found item.</p>
@@ -89,12 +280,13 @@
                 <button type="submit">Submit Report</button>
 
             </form>
+
         </section>
 
     </main>
 
     <footer>
-        <p>© 2026 Campus Lost and Found Portal | Sai University</p>
+        <p>© 2026 Campus Lost and Found Portal | <span>Sai University</span></p>
     </footer>
 
     <script src="report.js"></script>

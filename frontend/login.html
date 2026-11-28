@@ -4,14 +4,178 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Campus Lost and Found</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Login - Sai University</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fb;
+            color: #1d2d4f;
+        }
+
+        header {
+            background: #142b52;
+            padding: 20px 5%;
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav h2 {
+            color: #f3c969;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 12px;
+            font-size: 15px;
+        }
+
+        nav a:hover {
+            color: #f3c969;
+        }
+
+        main {
+            width: 90%;
+            max-width: 480px;
+            margin: 55px auto;
+        }
+
+        .login-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .login-heading p {
+            color: #b18a38;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .login-heading h1 {
+            color: #142b52;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .login-heading span {
+            color: #68758a;
+        }
+
+        .login-card {
+            background: white;
+            padding: 35px;
+            border-radius: 13px;
+            border: 1px solid #e2e7f0;
+            box-shadow: 0 5px 20px rgba(20,40,79,0.07);
+        }
+
+        .login-card h2 {
+            color: #142b52;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        form label {
+            display: block;
+            color: #34445e;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        form input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d6deeb;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            background: #fbfcff;
+        }
+
+        form input:focus {
+            outline: 2px solid #d9ad50;
+        }
+
+        form button {
+            width: 100%;
+            padding: 14px;
+            background: #142b52;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background: #2454a0;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 22px;
+            color: #68758a;
+        }
+
+        .register-link a {
+            color: #2454a0;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        footer {
+            background: #142b52;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 65px;
+        }
+
+        footer span {
+            color: #f3c969;
+        }
+
+        @media (max-width: 650px) {
+            nav {
+                flex-direction: column;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .login-card {
+                padding: 25px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
     <header>
         <nav>
-            <h2>Campus Lost & Found</h2>
+            <h2>SAI UNIVERSITY</h2>
+
             <div>
                 <a href="index.html">Home</a>
                 <a href="browse.html">Browse Items</a>
@@ -22,39 +186,51 @@
         </nav>
     </header>
 
-    <section class="hero">
-        <h1>Welcome Back!</h1>
-        <p>Login to your Campus Lost and Found account.</p>
-    </section>
+    <main>
 
-    <section class="report-section">
-        <h2>Login</h2>
+        <section class="login-heading">
+            <p>SAI UNIVERSITY / STUDENT PORTAL</p>
+            <h1>Welcome Back!</h1>
+            <span>Login to your Campus Lost and Found account.</span>
+        </section>
 
-        <form id="loginForm">
-            <label>Email</label>
-            <input
-                type="email"
-                id="email"
-                placeholder="Enter your email"
-                required
-            >
+        <section class="login-card">
 
-            <label>Password</label>
-            <input
-                type="password"
-                id="password"
-                placeholder="Enter your password"
-                required
-            >
+            <h2>Student Login</h2>
 
-            <button type="submit">Login</button>
-        </form>
+            <form id="loginForm">
 
-        <p>Don't have an account? <a href="register.html">Register here</a></p>
-    </section>
+                <label>Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label>Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p class="register-link">
+                Don't have an account?
+                <a href="register.html">Register here</a>
+            </p>
+
+        </section>
+
+    </main>
 
     <footer>
-        <p>© 2026 Campus Lost and Found Portal | Sai University</p>
+        <p>© 2026 Campus Lost and Found Portal | <span>Sai University</span></p>
     </footer>
 
     <script src="login.js"></script>
